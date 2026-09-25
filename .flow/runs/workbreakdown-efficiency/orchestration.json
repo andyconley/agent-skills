@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "work_id": "workbreakdown-efficiency",
+  "mode": "delegated",
+  "risk": {
+    "hard_triggers": [],
+    "aggravating_factors": [],
+    "classification": "standard",
+    "rationale": "Definition research on a skill; read-only roles; no shared or external mutation."
+  },
+  "assignments": [
+    {
+      "id": "coordinator",
+      "lane": "define",
+      "role": "architect",
+      "provider": {
+        "kind": "agent",
+        "id": "claude-code/coordinator"
+      },
+      "brief_path": ".flow/runs/workbreakdown-efficiency/briefs/define-research.md",
+      "input_evidence": [
+        ".flow/runs/workbreakdown-efficiency/briefs/define-research.md"
+      ],
+      "read_scopes": [
+        "skills/workbreakdown",
+        "tests",
+        ".flow"
+      ],
+      "write_scopes": [
+        ".flow/runs/workbreakdown-efficiency/"
+      ],
+      "read_only": false,
+      "required_capabilities": [
+        {
+          "name": "filesystem-write",
+          "status": "confirmed"
+        }
+      ],
+      "output": {
+        "path": ".flow/runs/workbreakdown-efficiency/definition.md",
+        "format": "markdown"
+      },
+      "success_criteria": [
+        "approved definition and acceptance criteria"
+      ],
+      "claim_statuses": [
+        "observed",
+        "inferred",
+        "recommended",
+        "unverified"
+      ],
+      "coordination": {
+        "mode": "serialized",
+        "group": "coordinator"
+      }
+    },
+    {
+      "id": "solution-architect",
+      "lane": "define",
+      "role": "solution-architect",
+      "provider": {
+        "kind": "agent",
+        "id": "claude-code/solution-architect"
+      },
+      "brief_path": ".flow/runs/workbreakdown-efficiency/briefs/define-research.md",
+      "input_evidence": [
+        ".flow/runs/workbreakdown-efficiency/briefs/define-research.md"
+      ],
+      "read_scopes": [
+        "skills/workbreakdown",
+        ".flow/runs"
+      ],
+      "write_scopes": [],
+      "read_only": true,
+      "required_capabilities": [
+        {
+          "name": "filesystem-read",
+          "status": "confirmed"
+        }
+      ],
+      "output": {
+        "path": ".flow/runs/workbreakdown-efficiency/research/efficiency-levers.md",
+        "format": "markdown"
+      },
+      "success_criteria": [
+        "provider-agnostic levers for Draft wall-clock time, with expected effect and risk to accuracy"
+      ],
+      "claim_statuses": [
+        "observed",
+        "inferred",
+        "recommended",
+        "unverified"
+      ],
+      "coordination": {
+        "mode": "concurrent",
+        "group": "define-research"
+      }
+    },
+    {
+      "id": "test-engineer",
+      "lane": "define",
+      "role": "test-engineer",
+      "provider": {
+        "kind": "agent",
+        "id": "claude-code/test-engineer"
+      },
+      "brief_path": ".flow/runs/workbreakdown-efficiency/briefs/define-research.md",
+      "input_evidence": [
+        ".flow/runs/workbreakdown-efficiency/briefs/define-research.md"
+      ],
+      "read_scopes": [
+        "skills/workbreakdown",
+        ".flow/runs"
+      ],
+      "write_scopes": [],
+      "read_only": true,
+      "required_capabilities": [
+        {
+          "name": "filesystem-read",
+          "status": "confirmed"
+        }
+      ],
+      "output": {
+        "path": ".flow/runs/workbreakdown-efficiency/research/stale-design-failures.md",
+        "format": "markdown"
+      },
+      "success_criteria": [
+        "why FX-STALE-2 fails about half the time, from attempt evidence, and what skill change could fix it"
+      ],
+      "claim_statuses": [
+        "observed",
+        "inferred",
+        "recommended",
+        "unverified"
+      ],
+      "coordination": {
+        "mode": "concurrent",
+        "group": "define-research"
+      }
+    },
+    {
+      "id": "review-product-manager",
+      "lane": "define",
+      "role": "product-manager",
+      "provider": {
+        "kind": "agent",
+        "id": "claude-code/product-manager"
+      },
+      "brief_path": ".flow/runs/workbreakdown-efficiency/briefs/define-research.md",
+      "input_evidence": [
+        ".flow/runs/workbreakdown-efficiency/definition.md",
+        ".flow/runs/workbreakdown-efficiency/acceptance-criteria.md",
+        ".flow/runs/workbreakdown-efficiency/research/efficiency-levers.md",
+        ".flow/runs/workbreakdown-efficiency/research/stale-design-failures.md"
+      ],
+      "read_scopes": [
+        "skills/workbreakdown",
+        ".flow/runs"
+      ],
+      "write_scopes": [],
+      "read_only": true,
+      "required_capabilities": [
+        {
+          "name": "filesystem-read",
+          "status": "confirmed"
+        }
+      ],
+      "output": {
+        "path": ".flow/runs/workbreakdown-efficiency/reviews/define-product-manager.md",
+        "format": "markdown"
+      },
+      "success_criteria": [
+        "adversarial review of the draft definition with dispositions"
+      ],
+      "claim_statuses": [
+        "observed",
+        "inferred",
+        "recommended",
+        "unverified"
+      ],
+      "coordination": {
+        "mode": "concurrent",
+        "group": "define-review"
+      }
+    },
+    {
+      "id": "review-business-analyst",
+      "lane": "define",
+      "role": "business-analyst",
+      "provider": {
+        "kind": "agent",
+        "id": "claude-code/business-analyst"
+      },
+      "brief_path": ".flow/runs/workbreakdown-efficiency/briefs/define-research.md",
+      "input_evidence": [
+        ".flow/runs/workbreakdown-efficiency/definition.md",
+        ".flow/runs/workbreakdown-efficiency/acceptance-criteria.md",
+        ".flow/runs/workbreakdown-efficiency/research/efficiency-levers.md",
+        ".flow/runs/workbreakdown-efficiency/research/stale-design-failures.md"
+      ],
+      "read_scopes": [
+        "skills/workbreakdown",
+        ".flow/runs"
+      ],
+      "write_scopes": [],
+      "read_only": true,
+      "required_capabilities": [
+        {
+          "name": "filesystem-read",
+          "status": "confirmed"
+        }
+      ],
+      "output": {
+        "path": ".flow/runs/workbreakdown-efficiency/reviews/define-business-analyst.md",
+        "format": "markdown"
+      },
+      "success_criteria": [
+        "adversarial review of the draft definition with dispositions"
+      ],
+      "claim_statuses": [
+        "observed",
+        "inferred",
+        "recommended",
+        "unverified"
+      ],
+      "coordination": {
+        "mode": "concurrent",
+        "group": "define-review"
+      }
+    },
+    {
+      "id": "review-solution-architect",
+      "lane": "define",
+      "role": "solution-architect",
+      "provider": {
+        "kind": "agent",
+        "id": "claude-code/solution-architect"
+      },
+      "brief_path": ".flow/runs/workbreakdown-efficiency/briefs/define-research.md",
+      "input_evidence": [
+        ".flow/runs/workbreakdown-efficiency/definition.md",
+        ".flow/runs/workbreakdown-efficiency/acceptance-criteria.md",
+        ".flow/runs/workbreakdown-efficiency/research/efficiency-levers.md",
+        ".flow/runs/workbreakdown-efficiency/research/stale-design-failures.md"
+      ],
+      "read_scopes": [
+        "skills/workbreakdown",
+        ".flow/runs"
+      ],
+      "write_scopes": [],
+      "read_only": true,
+      "required_capabilities": [
+        {
+          "name": "filesystem-read",
+          "status": "confirmed"
+        }
+      ],
+      "output": {
+        "path": ".flow/runs/workbreakdown-efficiency/reviews/define-solution-architect.md",
+        "format": "markdown"
+      },
+      "success_criteria": [
+        "adversarial review of the draft definition with dispositions"
+      ],
+      "claim_statuses": [
+        "observed",
+        "inferred",
+        "recommended",
+        "unverified"
+      ],
+      "coordination": {
+        "mode": "concurrent",
+        "group": "define-review"
+      }
+    }
+  ],
+  "shared_state": [],
+  "reconciliation": {
+    "artifact_path": ".flow/runs/workbreakdown-efficiency/definition.md",
+    "status": "pending",
+    "claims": []
+  },
+  "verification": {
+    "producer_assignments": [
+      "coordinator"
+    ],
+    "evidence_collector_assignment": "coordinator",
+    "verifier_assignment": "coordinator",
+    "independent": false,
+    "artifact_path": ".flow/runs/workbreakdown-efficiency/definition.md"
+  }
+}

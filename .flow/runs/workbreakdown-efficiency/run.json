@@ -1,0 +1,16 @@
+{
+  "artifacts": {},
+  "created_at": "2026-09-25T20:10:30Z",
+  "dispositions": {},
+  "gates": {
+    "start-definition": "2026-09-25T20:10:30Z"
+  },
+  "lane": "define",
+  "last_event": "start-definition",
+  "phase": "defining",
+  "protocol_revision": 2,
+  "schema_version": 1,
+  "state": "defining",
+  "updated_at": "2026-09-25T20:10:30Z",
+  "work_id": "workbreakdown-efficiency"
+}
