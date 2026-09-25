@@ -151,6 +151,16 @@ require_text "$MANIFEST_FILE" "Parse the manifest as YAML, and apply the quoting
 require_text "$SKILL_FILE" "Run the SOP's cross-Epic consolidation check unless the request opts out."
 require_text "$SKILL_FILE" "divergence list, consolidation result, child table"
 require_text "$SOP_FILE" "the most recent dated decision wins. A Jira amendment counts as a decision."
+# Attribution: Jira evidence that decides a conflict is a listed source and the winner.
+require_text "$SOP_FILE" "When Jira evidence decides a conflict, list it as a source and name it as the winner."
+require_text "$SOP_FILE" "List the Epic when its current scope decides the claim."
+require_text "$SOP_FILE" "the superseded card, not only the card that absorbed its scope"
+require_text "$SOP_FILE" "When the Epic and a card both decide the claim, the later-dated one wins"
+require_text "$SOP_FILE" "Never record a design page as winning over another design page"
+require_text "$SOP_FILE" "The Epic's source date is the date its description last changed"
+require_text "$SOP_FILE" "use the created date and record the gap in \`unknowns\`"
+require_text "$MANIFEST_FILE" "winner: EPIC-200"
+require_text "$MANIFEST_FILE" "Check that each conflict's winner is the latest-dated deciding evidence"
 require_text "$SOP_FILE" "A conflict is material when it would change a classification, an owner, or a dependency edge."
 require_text "$SOP_FILE" "Never build on a stale claim without saying so."
 for file in "$SOP_FILE" "$MANIFEST_FILE"; do
