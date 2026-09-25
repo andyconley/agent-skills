@@ -396,7 +396,7 @@ shaping records the answers that shaped the Draft. Its entries are spike_shape, 
 sources records what the Draft read and how it resolved disagreements between sources. Its keys are jira_context, existing_children, and conflicts, and each is optional.
 
 - jira_context is present or absent.
-- existing_children lists each existing Epic child the Draft read, as jira_key plus read. read is a nonempty subset of description, amendments, status, links, and link_history, with no repeats. A child read in full lists all five. A child that was only listed lists description, status, and links. existing_children must be empty or omitted when jira_context is absent.
+- existing_children lists each existing Epic child the Draft read, as jira_key plus read. read is a nonempty subset of description, amendments, status, links, and link_history, with no repeats. A child read in full lists all five. A child that was only listed lists status and links, plus description when the list returned it or the Draft fetched it. existing_children must be empty or omitted when jira_context is absent.
 - conflicts lists each disagreement between sources. A conflict contains claim, sources, winner, material, and stale.
   - claim is the nonempty statement the sources disagree on.
   - sources lists at least two entries with distinct refs, ignoring surrounding whitespace, each a ref and a valid ISO calendar date in `YYYY-MM-DD` form. Quote the date so YAML keeps it as text.
