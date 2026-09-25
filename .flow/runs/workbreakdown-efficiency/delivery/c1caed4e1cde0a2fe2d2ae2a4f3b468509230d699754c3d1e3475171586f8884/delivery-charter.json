@@ -1,0 +1,995 @@
+{
+  "acceptance_criteria": [
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "AC-S1 median gate Draft under 5 minutes, none over 8"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "AC-S2 median turns 30 or fewer"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "AC-S3 read sets cover every deep-read trigger"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "AC-S4 no template asset read except registry and templates for proposed children"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "AC-S5 asset rules have a home"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "AC-A1 FX-STALE-2 passes under the rerun rule"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "AC-A2 attribution pins and mutants"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "AC-R1 no Slice B regression"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "AC-R2 public suite and compatibility"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "AC-P1 portability confirmed at review"
+    }
+  ],
+  "accepted_risks": [
+    "Deep-read trigger misses a card that carries a stale-design amendment",
+    "Speed target unreachable within two full gates"
+  ],
+  "amendment_lineage": [],
+  "approval_matrix": {
+    "provider_dispatch": "Flow_grant"
+  },
+  "approved_sources": {
+    "acceptance_criteria": {
+      "path": ".flow/runs/workbreakdown-efficiency/acceptance-criteria.md",
+      "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa"
+    },
+    "orchestration_manifest": {
+      "path": ".flow/runs/workbreakdown-efficiency/orchestration.json",
+      "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f"
+    },
+    "requirements": {
+      "path": ".flow/runs/workbreakdown-efficiency/definition.md",
+      "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84"
+    },
+    "shaper_intent": {
+      "path": ".flow/runs/workbreakdown-efficiency/shaper-intent.json",
+      "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902"
+    },
+    "solution": {
+      "path": ".flow/runs/workbreakdown-efficiency/solution.md",
+      "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1"
+    }
+  },
+  "approver": {
+    "event": "approve-definition",
+    "identity": "engineer"
+  },
+  "boundaries": {
+    "paths": [
+      "skills/workbreakdown",
+      "tests"
+    ],
+    "private_release_check": "unchanged",
+    "repository": "agent-skills"
+  },
+  "charter_id": "delivery-0ac95047730ba88e19dd",
+  "charter_version": 2,
+  "compatibility_version": 7,
+  "constraints": [
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Only skill files change"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "The unchanged release check on Opus is the measure"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Schemas 2 to 4, template sets, registry and approved manifests stay valid"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "The 1.5.0 recency rule stands"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Public repository rule"
+    }
+  ],
+  "delivery_attempt_policy": {
+    "one_active_lead": true,
+    "resume_or_supersede": "explicit"
+  },
+  "digest": "c1caed4e1cde0a2fe2d2ae2a4f3b468509230d699754c3d1e3475171586f8884",
+  "eligible_specialists": {
+    "lead-developer": {
+      "approved_capabilities": [
+        "scoped-edit"
+      ],
+      "definition_digest": "c8f50ab3c60868ddb2a9f519ed4ca53241ac54fb0a2c5c364bf569b7605f9f80",
+      "maximum_instances": 1,
+      "runtime_capabilities": [
+        "edit",
+        "read"
+      ]
+    },
+    "test-engineer": {
+      "approved_capabilities": [
+        "read-only-review",
+        "bounded-verification"
+      ],
+      "definition_digest": "96e4f43aa9783f56e7852b92f520d302cdf915cb351f2828c6055b40d674be9f",
+      "maximum_instances": 1,
+      "runtime_capabilities": [
+        "read"
+      ]
+    }
+  },
+  "escalation_stop_cancellation": {
+    "cancellation": "Flow_only",
+    "scope_expansion": "halt_for_shaper"
+  },
+  "exclusions": [
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Changes to the fixture, snapshot, answer key or private release check"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Output trimming"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Compact or partial manifests"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Vendor-specific features"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Jira write paths"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Estimates"
+    }
+  ],
+  "handback": [
+    "receipt",
+    "diff",
+    "test",
+    "verifier_evidence"
+  ],
+  "kind": "delivery_charter",
+  "limits": {
+    "concurrency": 2,
+    "delegations": 4,
+    "max_manager_calls": 20,
+    "max_manager_rounds": 10,
+    "max_paid_worker_calls": 4,
+    "max_verifier_calls": 2,
+    "outputs": [
+      "diff",
+      "test",
+      "receipt"
+    ],
+    "paths": [
+      "charter-scoped"
+    ],
+    "replans": 1,
+    "retries": 1,
+    "runtime_seconds": 14400,
+    "tools": [
+      "read",
+      "edit",
+      "test"
+    ]
+  },
+  "outcomes": [
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "A Draft fast enough to run routinely"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Every source conflict names the evidence that decides it"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "No other accuracy regression"
+    }
+  ],
+  "producer_verifier_rules": {
+    "distinct_identities": true,
+    "verifier_read_only": true
+  },
+  "prohibited_capabilities": [
+    "jira-write",
+    "network",
+    "credential-access"
+  ],
+  "provider_capabilities": {
+    "claude": {
+      "binding": "capability"
+    },
+    "codex": {
+      "binding": "capability"
+    },
+    "ollama": {
+      "binding": "verifier"
+    }
+  },
+  "recovery": {
+    "takeover": "explicit_resume_or_supersede",
+    "unknown_action_blocks_successor": true
+  },
+  "run_id": "workbreakdown-efficiency",
+  "schema_version": 1,
+  "scope": [
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "List-first reading of the Epic's own children with targeted deep reads"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Lazy template-asset reads during Draft"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Single-pass Draft self-check"
+    },
+    {
+      "provenance": [
+        {
+          "claim_status": "approved",
+          "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+          "source": "acceptance_criteria"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+          "source": "orchestration_manifest"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+          "source": "requirements"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+          "source": "shaper_intent"
+        },
+        {
+          "claim_status": "approved",
+          "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1",
+          "source": "solution"
+        }
+      ],
+      "value": "Conflict attribution to deciding Jira evidence under the recency rule"
+    }
+  ],
+  "shaper_contract": {
+    "digest": "899798f9c485b4fef08d911fa351651db1a721163fe85f4ae11c25467be796e7",
+    "id": "shaper-406fac3b4e846a501528",
+    "version": 2
+  },
+  "validation": {
+    "flow_observed_diff_and_test_before_verifier": true
+  }
+}

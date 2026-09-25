@@ -1,0 +1,11 @@
+{
+  "charter_digest": "c1caed4e1cde0a2fe2d2ae2a4f3b468509230d699754c3d1e3475171586f8884",
+  "digest": "22222e3eb7b4b49bc4f3ae8903fb677efc33ded7ec1bcc4cfbbf6238c13ed447",
+  "generation": 1,
+  "kind": "delivery_lead_claim",
+  "logical_delivery_attempt_id": "logical-c1caed4e1cde0a2fe2d2",
+  "owner": "delivery-lead",
+  "schema_version": 1,
+  "status": "active",
+  "supersedes": null
+}
