@@ -518,7 +518,7 @@ If exact placement among all live children matters, use full-live-order and incl
 
 ## Draft output
 
-Before returning a Draft, check every description against its template's required keys and every manifest invariant in this contract, and fix any gap. Check that no value contains an angle-bracket token such as `<resource>`: name the actual value, or record the gap in `unknowns`. Check that each conflict's winner is the latest-dated deciding evidence, and that the Epic or card whose change decided it is a listed source. Do not return a manifest you have not checked. Parse the manifest as YAML, and apply the quoting rule above to every value, including values inside lists and nested maps. When the check finds a gap, rewrite the manifest itself. Never add a field the contract does not name, and never append a correction after the manifest. Every precedent lists at least one searched location.
+Before returning a Draft, check every description against its template's required keys and every manifest invariant in this contract, and fix any gap. Check that no value contains an angle-bracket token such as `<resource>`: name the actual value, or record the gap in `unknowns`. Check that each conflict's winner is the latest-dated deciding evidence, or the kind an asked `source_order` ranks first, and that the Epic or card whose change decided it is a listed source. Do not return a manifest you have not checked. Parse the manifest as YAML, and apply the quoting rule above to every value, including values inside lists and nested maps. When the check finds a gap, rewrite the manifest itself. Never add a field the contract does not name, and never append a correction after the manifest. Every precedent lists at least one searched location.
 
 Return:
 

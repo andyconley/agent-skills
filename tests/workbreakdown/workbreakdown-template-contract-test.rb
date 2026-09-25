@@ -903,8 +903,9 @@ validate_sources(example.fetch("sources"))
 example_conflicts = example.dig("sources", "conflicts")
 assert(example_conflicts.any? { |conflict| conflict["winner"] == example.dig("scope", "epic_key") }, "schema 4 example has no conflict the Epic wins")
 example_conflicts.each do |conflict|
-  latest = conflict["sources"].max_by { |source| source["date"] }
-  assert(conflict["winner"] == latest["ref"], "schema 4 example conflict winner is not its latest-dated source: #{conflict["claim"]}")
+  latest_date = conflict["sources"].map { |source| source["date"] }.max
+  latest_refs = conflict["sources"].select { |source| source["date"] == latest_date }.map { |source| source["ref"] }
+  assert(latest_refs.include?(conflict["winner"]), "schema 4 example conflict winner is not its latest-dated source: #{conflict["claim"]}")
 end
 example["children"].each do |child|
   both = child.dig("classification", "placeholder") && child.dig("classification", "precedent", "verdict") == "found"
