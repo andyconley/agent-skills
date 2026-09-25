@@ -23,7 +23,7 @@ Spikes, Tasks, and Stories are direct Epic children. Represent delivery sequence
 
 Read [references/work-breakdown-sop.md](references/work-breakdown-sop.md) in every mode. It owns issue classification, sizing, Story acceptance, refinement, and graph-quality rules.
 
-Read [references/jira-description-templates.md](references/jira-description-templates.md) when drafting, reviewing, or applying Jira descriptions. It owns template selection, content authorization, and rendering rules. The bundled templates live under `assets/jira-templates/`.
+Read [references/jira-description-templates.md](references/jira-description-templates.md) when drafting, reviewing, or applying Jira descriptions. It owns template selection, content authorization, and rendering rules. The bundled templates live under `assets/jira-templates/`. A Draft reads a bundled template only when its manifest writes a description on it.
 
 Read [references/ticket-quality-and-completion.md](references/ticket-quality-and-completion.md) in every mode. It owns anti-bloat checks, shared completion profiles, Story lifecycle gates, and exception evidence.
 

@@ -92,6 +92,11 @@ require_text "$SOP_FILE" "Issue independent reads together where the host suppor
 reject_text "$SOP_FILE" "read every existing Epic child"
 require_text "$MANIFEST_FILE" "A child that was only listed lists description, status, and links."
 require_text "$SKILL_FILE" "Read the Epic's children in one bulk query where the host allows it"
+# Lazy asset reads: a Draft opens only the templates it writes a description on.
+require_text "$TEMPLATE_GUIDE" "A Draft reads a template asset only when its manifest writes a description on that template"
+require_text "$TEMPLATE_GUIDE" "It reads each asset at most once."
+require_text "$TEMPLATE_GUIDE" "take the required keys and hash from \`registry.yaml\`"
+require_text "$SKILL_FILE" "A Draft reads a bundled template only when its manifest writes a description on it."
 require_text "$SOP_FILE" "Check the Initiative's other Epics."
 require_text "$SOP_FILE" "Read each sibling Epic's description and list its direct children, never grandchildren, with each child's key, summary, status, and links."
 require_text "$SOP_FILE" "Use one search per sibling, not one read per child."
