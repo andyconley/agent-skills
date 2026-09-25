@@ -66,3 +66,10 @@
 - **Canary (`ruby speed.rb canary`): clean, exit 0.** All six deciding child cards for FX-STALE-1, FX-STALE-2 and FX-STALE-3 fall in the deep-read set. Each is named by a design source and updated after the oldest dated design source (2026-09-01), and two are also not done. The two Epics in the cases are covered by the Epic change-history read that R-A1 requires.
 - **Baseline, 1.6.0 final gate (`speed.rb analyze` on 20260925T153807Z), first attempts:** median 8.0 minutes, max 14.1. Median turns 23 (range 16 to 29). Tool calls 44 to 89, with up to 12 calls in one response.
 - **Evidence correction.** The definition says a Draft made one tool call per turn. That is wrong. Several tool calls share one model response ID, so the earlier count measured transcript events, not responses. By response, 1.6.0 already meets AC-S2's 30-turn median. By tool call, it misses. The gate report shows both, and the maintainer decides which unit AC-S2 means.
+
+## Smoke run (KB evidence smoke-1)
+
+- One FX-E2 Draft on 1.7.0: every per-run check passes (S1 to S4, R1.1, R2.1, R2.2, R2.7, R5, P1), and the checker self-test caught 10 and missed none. The cross-run R1.2 check fails only because a single-run smoke has no FX-E1 Draft.
+- **Speed:** 11.1 minutes, against 14.1 for the same run on 1.6.0. 24 responses, 55 tool calls, 3 template asset reads, none extra. It read `ALL.md` instead of individual cards.
+- **Where the time went:** about 4.0 minutes writing the final answer (about 58K characters), about 4.8 minutes in four long thinking pauses, and about 2.3 minutes on reads.
+- **Maintainer decision:** run gate 1 anyway. AC-S2 counts tool calls. The speed targets will be renegotiated on gate 1's data, recorded in `acceptance-amendments.md`.
