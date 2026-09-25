@@ -1,6 +1,6 @@
 # Definition: workbreakdown Draft speed and stale-design attribution
 
-- **Status:** revised after adversarial review, pending maintainer approval
+- **Status:** approved by the maintainer, 2026-09-25
 - **Run:** `workbreakdown-efficiency`
 - **Skill:** `workbreakdown` 1.6.0
 

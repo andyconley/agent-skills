@@ -272,12 +272,102 @@
         "mode": "concurrent",
         "group": "define-review"
       }
+    },
+    {
+      "id": "solution-solution-architect",
+      "lane": "solution",
+      "role": "solution-architect",
+      "provider": {
+        "kind": "agent",
+        "id": "claude-code/solution-architect"
+      },
+      "brief_path": ".flow/runs/workbreakdown-efficiency/briefs/solution-shaping.md",
+      "input_evidence": [
+        ".flow/runs/workbreakdown-efficiency/definition.md",
+        ".flow/runs/workbreakdown-efficiency/acceptance-criteria.md",
+        ".flow/runs/workbreakdown-efficiency/briefs/solution-shaping.md"
+      ],
+      "read_scopes": [
+        "skills/workbreakdown",
+        "tests",
+        ".flow/runs"
+      ],
+      "write_scopes": [],
+      "read_only": true,
+      "required_capabilities": [
+        {
+          "name": "filesystem-read",
+          "status": "confirmed"
+        }
+      ],
+      "output": {
+        "path": ".flow/runs/workbreakdown-efficiency/research/solution-architect.md",
+        "format": "markdown"
+      },
+      "success_criteria": [
+        "options and recommendation for decisions a-f"
+      ],
+      "claim_statuses": [
+        "observed",
+        "inferred",
+        "recommended",
+        "unverified"
+      ],
+      "coordination": {
+        "mode": "concurrent",
+        "group": "solution-shaping"
+      }
+    },
+    {
+      "id": "solution-test-engineer",
+      "lane": "solution",
+      "role": "test-engineer",
+      "provider": {
+        "kind": "agent",
+        "id": "claude-code/test-engineer"
+      },
+      "brief_path": ".flow/runs/workbreakdown-efficiency/briefs/solution-shaping.md",
+      "input_evidence": [
+        ".flow/runs/workbreakdown-efficiency/definition.md",
+        ".flow/runs/workbreakdown-efficiency/acceptance-criteria.md",
+        ".flow/runs/workbreakdown-efficiency/briefs/solution-shaping.md"
+      ],
+      "read_scopes": [
+        "skills/workbreakdown",
+        "tests",
+        ".flow/runs"
+      ],
+      "write_scopes": [],
+      "read_only": true,
+      "required_capabilities": [
+        {
+          "name": "filesystem-read",
+          "status": "confirmed"
+        }
+      ],
+      "output": {
+        "path": ".flow/runs/workbreakdown-efficiency/research/test-engineer.md",
+        "format": "markdown"
+      },
+      "success_criteria": [
+        "measurement design for AC-S1 to S5 and A1 without changing the checker"
+      ],
+      "claim_statuses": [
+        "observed",
+        "inferred",
+        "recommended",
+        "unverified"
+      ],
+      "coordination": {
+        "mode": "concurrent",
+        "group": "solution-shaping"
+      }
     }
   ],
   "shared_state": [],
   "reconciliation": {
-    "artifact_path": ".flow/runs/workbreakdown-efficiency/definition.md",
-    "status": "pending",
+    "artifact_path": ".flow/runs/workbreakdown-efficiency/solution.md",
+    "status": "resolved",
     "claims": []
   },
   "verification": {
@@ -287,6 +377,6 @@
     "evidence_collector_assignment": "coordinator",
     "verifier_assignment": "coordinator",
     "independent": false,
-    "artifact_path": ".flow/runs/workbreakdown-efficiency/definition.md"
+    "artifact_path": ".flow/runs/workbreakdown-efficiency/solution.md"
   }
 }

@@ -23,3 +23,11 @@ The private release check proves every criterion, running the Slice B suite on O
 ## Portability
 
 - [ ] **AC-P1.** At `/flow-review`, the security reviewer confirms that every change is plain instruction or contract text, with no dependency on a vendor, a model, or parallel tool calls.
+
+## Amendments
+
+The criteria above stay as approved. These dated maintainer decisions change them.
+
+- **2026-09-25, AC-S4.** The criterion becomes: no gate Draft opens a template asset other than `registry.yaml` and the assets for templates on which its manifest writes a description.
+- **2026-09-25, AC-S5 dropped.** Assets are read lazily, so no rule text moves out of them.
+- **2026-09-25, the constraint "only the skill".** It is relaxed for one measurement-neutral change. The private release check's workspace `prepare` step also writes a per-Epic bulk file, which stands in for one Jira search that returns every child with its comments and change history. No check, expectation, snapshot, or answer key changes.
