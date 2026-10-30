@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""A small, deterministic Markdown prose linter; Python standard library only."""
+import argparse, json, re, sys
+from pathlib import Path
+
+DATA = Path(__file__).resolve().with_name("rules.json")
+# tools/vale/.vale-personal.ini enables only these rules.
+PERSONAL_RULES = {"CorporateFiller"}
+RULE_IDS = {
+    "AphoristicClosers", "AuthorState", "CorporateFiller", "DecorativeContrast",
+    "LongSentence", "MirroredRhythm", "PlainVerbs", "PolishedHeadings",
+    "ReviewVoice", "SignpostNominalization", "StancePhrases", "TermDrift", "WeakSTE",
+}
+
+def python_pattern(value):
+    return value.replace("[[:alnum:]_/-]", "[A-Za-z0-9_/-]").replace("[[:alnum:]]", "[A-Za-z0-9]")
+
+def fail(message, code=2):
+    print("humanizer-lint: " + message, file=sys.stderr)
+    raise SystemExit(code)
+
+def load_rules():
+    try:
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc: fail("invalid rule data: " + str(exc))
+    if data.get("version") != 1 or not isinstance(data.get("rules"), list): fail("invalid rule data schema")
+    seen = set(); owners = {}
+    for rule in data["rules"]:
+        ident = rule.get("id")
+        if not isinstance(ident, str) or ident in seen: fail("duplicate or invalid rule ID: " + str(ident))
+        seen.add(ident)
+        if rule.get("extends") not in ("existence", "substitution"): fail("invalid rule type: " + ident)
+        if rule.get("level") not in ("error", "warning", "suggestion"): fail("invalid level: " + ident)
+        if not isinstance(rule.get("message"), str): fail("invalid message: " + ident)
+        if not isinstance(rule.get("ignorecase", False), bool): fail("invalid ignorecase: " + ident)
+        if rule.get("scope", "document") not in ("document", "heading", "sentence"): fail("invalid scope: " + ident)
+        if rule["extends"] == "existence" and not isinstance(rule.get("tokens"), list): fail("invalid tokens: " + ident)
+        if rule["extends"] == "substitution" and not isinstance(rule.get("swap"), dict): fail("invalid swap: " + ident)
+        values = rule.get("tokens") if rule["extends"] == "existence" else rule.get("swap", {}).keys()
+        if not values: fail("missing triggers: " + ident)
+        try:
+            for value in values: re.compile(python_pattern(value), re.I if rule.get("ignorecase") else 0)
+        except (TypeError, re.error) as exc: fail("malformed regex in " + ident + ": " + str(exc))
+        for value in values:
+            owner = owners.get(value)
+            if owner and not (rule.get("allow_shared_tokens") and owner.get("allow_shared_tokens")):
+                fail("conflicting trigger ownership: " + str(value))
+            owners[value] = rule
+    if seen != RULE_IDS: fail("rule data must contain the 13 AgentVoice rule IDs")
+    return data["rules"]
+
+LIST_ITEM = re.compile(r" {0,3}(?:[-*+]|\d+[.)])\s")
+
+def mask_markdown(text):
+    """Replace protected Markdown characters with spaces, retaining every offset/newline."""
+    masked = list(text)
+    def blank(a, b):
+        for i in range(a, b):
+            if masked[i] != "\n": masked[i] = " "
+    for match in re.finditer(r"<!--[\s\S]*?-->", text): blank(*match.span())
+    # fenced blocks (closed by the opening character; unclosed runs to EOF),
+    # and indented code blocks that do not continue a list item
+    lines = text.splitlines(keepends=True); starts = []; offset = 0
+    for line in lines: starts.append(offset); offset += len(line)
+    i = 0
+    previous_blank = True; in_list = False; in_code = False
+    while i < len(lines):
+        body = lines[i].rstrip("\r\n")
+        fence = re.match(r" {0,3}(`{3,}|~{3,})", body)
+        if fence:
+            mark = fence.group(1); close = re.compile(r" {0,3}" + re.escape(mark[0]) + "{" + str(len(mark)) + r",}\s*$")
+            j = i + 1
+            while j < len(lines) and not close.match(lines[j].rstrip("\r\n")): j += 1
+            end = starts[j] + len(lines[j]) if j < len(lines) else len(text)
+            blank(starts[i], end); i = j + 1; previous_blank = False; in_code = False; continue
+        if not body.strip():
+            previous_blank = True; i += 1; continue
+        indented = body.startswith("    ") or body.startswith("\t")
+        if indented and (in_code or (previous_blank and not in_list)):
+            blank(starts[i], starts[i] + len(body)); in_code = True
+        else:
+            in_code = False
+            if LIST_ITEM.match(body): in_list = True
+            elif not indented and previous_blank: in_list = False
+        previous_blank = False; i += 1
+    # inline code (escaped delimiters deliberately remain prose)
+    for match in re.finditer(r"`[^`\n]*`", text): blank(*match.span())
+    # destination only: label is intentionally retained
+    for match in re.finditer(r"\]\([^\)\n]*\)", text): blank(match.start() + 1, match.end())
+    # GFM table rows; avoids treating normal prose containing a pipe as a table.
+    offset = 0
+    for line in text.splitlines(keepends=True):
+        body = line.rstrip("\r\n")
+        if body.count("|") >= 2: blank(offset, offset + len(body))
+        offset += len(line)
+    return "".join(masked)
+
+def line_col(text, pos):
+    return text.count("\n", 0, pos) + 1, pos - text.rfind("\n", 0, pos)
+
+def headings(text):
+    ranges=[]; p=0
+    for line in text.splitlines(keepends=True):
+        m=re.match(r"\s{0,3}#+\s+(.*?)(?:\r?\n)?$", line)
+        if m: ranges.append((p + m.start(1), p + m.end(1)))
+        p += len(line)
+    return ranges
+
+def blocks(masked):
+    """Vale-style text blocks: blank lines separate paragraphs; headings and list items stand alone."""
+    result=[]; start=None; offset=0
+    for line in masked.splitlines(keepends=True):
+        body=line.rstrip("\r\n")
+        if not body.strip():
+            if start is not None: result.append((start, offset)); start=None
+        elif re.match(r"\s{0,3}#+\s", body) or LIST_ITEM.match(body):
+            if start is not None: result.append((start, offset))
+            start=offset
+            if body.lstrip().startswith("#"): result.append((offset, offset+len(body))); start=None
+        elif start is None: start=offset
+        offset+=len(line)
+    if start is not None: result.append((start, offset))
+    return [(a, b) for a, b in result if masked[a:b].strip()]
+
+def sentence_ranges(masked):
+    # each block ends any sentence; punctuation is a sentence boundary inside it.
+    result=[]
+    for start, stop in blocks(masked):
+        chunk=masked[start:stop]; cursor=0
+        for end in [m.end() for m in re.finditer(r"[.!?](?:\s|$)", chunk)] + [len(chunk)]:
+            if end > cursor and chunk[cursor:end].strip(): result.append((start+cursor, start+end))
+            cursor=end
+    return result
+
+def compile_rule(rule):
+    """One alternation per rule, wrapped in word boundaries as Vale does when nonword is false."""
+    flags=re.I if rule.get("ignorecase") else 0
+    if rule["extends"] == "existence":
+        body="|".join("(?:" + python_pattern(v) + ")" for v in rule["tokens"])
+    else:
+        body="|".join("(?P<s%d>%s)" % (n, python_pattern(k)) for n, k in enumerate(rule["swap"]))
+    return re.compile(r"\b(?:" + body + r")\b", flags)
+
+def lint(text, path, rules, mode, markdown=True):
+    masked=mask_markdown(text) if markdown else text; findings=[]
+    h=headings(masked) if markdown else []; sentences=sentence_ranges(masked); text_blocks=blocks(masked)
+    for order, rule in enumerate(rules):
+        if mode == "personal" and rule["id"] not in PERSONAL_RULES: continue
+        if rule.get("scope") == "heading": targets=h
+        elif rule.get("scope") == "sentence": targets=sentences
+        else: targets=text_blocks
+        pattern=compile_rule(rule)
+        for a,b in targets:
+            area=masked[a:b]
+            if rule["id"] == "LongSentence":
+                words=re.findall(r"\b[A-Za-z0-9_/-]+\b", area)
+                if len(words) >= 37:
+                    first=re.search(r"\b[A-Za-z0-9_/-]+\b", area)
+                    findings.append((a+first.start(), order, rule, text[a:b], None))
+                continue
+            for match in pattern.finditer(area):
+                key=None
+                if rule["extends"] == "substitution":
+                    key=list(rule["swap"])[int(next(g for g, v in match.groupdict().items() if v is not None)[1:])]
+                findings.append((a+match.start(), order, rule, text[a+match.start():a+match.end()], key))
+    out=[]
+    for pos, order, rule, matched, key in sorted(findings, key=lambda x:(x[0],x[1],x[3])):
+        line,column=line_col(text,pos)
+        severity="advisory" if mode == "personal" else rule["level"]
+        replacement = rule["swap"][key] if key is not None else None
+        shown=re.sub(r"\s+", " ", matched).strip()
+        message = (rule["message"] % (replacement, shown) if rule["extends"] == "substitution"
+                   else rule["message"] % shown if "%s" in rule["message"] else rule["message"])
+        out.append({"path":path,"line":line,"column":column,"rule_id":rule["id"],"severity":severity,"matched_text":matched,"message":message,"replacement":replacement,"rule_level":rule["level"]})
+    return out
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(prog="humanizer-lint")
+    parser.add_argument("--mode", choices=("engineering","personal"), required=True)
+    parser.add_argument("--policy", choices=("reference","argument"), required=True)
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("paths", nargs="+")
+    args=parser.parse_args(argv)
+    rules=load_rules(); all_findings=[]
+    for raw in args.paths:
+        try:
+            text=sys.stdin.buffer.read().decode("utf-8") if raw == "-" else Path(raw).read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc: fail("cannot read " + raw + ": " + str(exc), 3)
+        # Vale lints .txt as plain text; stdin and everything else is treated as Markdown.
+        all_findings.extend(lint(text,raw,rules,args.mode,markdown=Path(raw).suffix.lower() != ".txt"))
+    all_findings.sort(key=lambda d:(d["path"],d["line"],d["column"],d["rule_id"],d["matched_text"]))
+    has_error = any(d["rule_level"] == "error" for d in all_findings)
+    if args.json:
+        for d in all_findings: d.pop("rule_level")
+        print(json.dumps({"version":1,"diagnostics":all_findings}, ensure_ascii=False, separators=(",",":")))
+    else:
+        for d in all_findings:
+            replacement = d["replacement"] if d["replacement"] is not None else "null"
+            print("{path}:{line}:{column}: {severity} {rule_id}: {message}; replacement: {replacement}".format(
+                path=d["path"], line=d["line"], column=d["column"], severity=d["severity"],
+                rule_id=d["rule_id"], message=d["message"], replacement=replacement))
+    return 1 if args.mode == "engineering" and has_error else 0
+if __name__ == "__main__":
+    raise SystemExit(main())
