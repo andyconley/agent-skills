@@ -91,4 +91,6 @@
   - Three FX-E5 Drafts on the fixed skill each passed 9 of 9 per-run checks on their first attempt.
   - Every Spike's `reviewers` was a list.
   - The cross-run R1.2 check fails only because each single-run check has no FX-STALE-1 Draft.
-- Speed targets after two gates: see `acceptance-amendments.md`, 2026-12-08.
+- **Against the renegotiated targets** in `acceptance-amendments.md` (2026-12-08):
+  - Both gates meet AC-S1: median 7 minutes or less, max 11.
+  - Both gates meet AC-S2: median 60 tool calls or fewer.
