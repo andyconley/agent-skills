@@ -73,3 +73,22 @@
 - **Speed:** 11.1 minutes, against 14.1 for the same run on 1.6.0. 24 responses, 55 tool calls, 3 template asset reads, none extra. It read `ALL.md` instead of individual cards.
 - **Where the time went:** about 4.0 minutes writing the final answer (about 58K characters), about 4.8 minutes in four long thinking pauses, and about 2.3 minutes on reads.
 - **Maintainer decision:** run gate 1 anyway. AC-S2 counts tool calls. The speed targets will be renegotiated on gate 1's data, recorded in `acceptance-amendments.md`.
+
+## Gates 1 and 2 (KB evidence gate-1, gate-2), 1.8.0 at b15b7a7
+
+- **Gate 1: correctness GREEN.** Every check passes. One judged check, R2.2 on FX-E1, failed its first attempt and passed both reruns. Model claude-opus-5-5.
+- **Gate 2: NOT GREEN.** On FX-E5, the first attempt failed P1: it cited a precedent path it never read. The third attempt failed S4 and R2.7: it wrote a Spike's `reviewers` as one comma-joined string, so the schema rejected the manifest. The names were the asked reviewers.
+- **Speed (first attempts, 9 Draft runs per gate):**
+  - Gate 1: median 5.9 minutes, max 10.4.
+  - Gate 2: median 6.3 minutes, max 9.5.
+  - Median tool calls: 56 in both gates. Median responses: 20 in gate 1 and 22 in gate 2.
+  - No gate Draft read an extra template asset, and none skipped a triggered deep read.
+- **Fix (contract and test):**
+  - `manifest-contract.md` now says a Spike's reviewers are a YAML list with one name per entry, never a comma-joined string.
+  - The Ruby contract test rejects the string form.
+  - The contract suite passes.
+- **Re-check (KB evidence fix-e5-1 to fix-e5-3):**
+  - Three FX-E5 Drafts on the fixed skill each passed 9 of 9 per-run checks on their first attempt.
+  - Every Spike's `reviewers` was a list.
+  - The cross-run R1.2 check fails only because each single-run check has no FX-STALE-1 Draft.
+- Speed targets after two gates: see `acceptance-amendments.md`, 2026-12-08.

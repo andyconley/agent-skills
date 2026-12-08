@@ -599,6 +599,11 @@ no_reviewer_names = clone(set4)
 schema4_child(no_reviewer_names, "choose-transport")["fields"]["description"]["reviewers"] = []
 expect_error("Spike reviewers must name people") { validate_manifest(no_reviewer_names, index, registry) }
 
+# A Draft once wrote the reviewers as one comma-joined string; the contract requires a list.
+joined_reviewer_names = clone(set4)
+schema4_child(joined_reviewer_names, "choose-transport")["fields"]["description"]["reviewers"] = "API owner, Data owner"
+expect_error("Spike reviewers must name people") { validate_manifest(joined_reviewer_names, index, registry) }
+
 missing_precedent_key = clone(set4)
 schema4_child(missing_precedent_key, "measure-staleness")["fields"]["description"].delete("precedent")
 expect_error("missing description key") { validate_manifest(missing_precedent_key, index, registry) }
