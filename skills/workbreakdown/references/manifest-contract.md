@@ -470,7 +470,7 @@ Version 1.6.0 adds the optional consolidation block and Audit's semantic link fi
 
 Decision: cross-Epic ownership, milestone order, and order exceptions share one optional schema-4 key, following the sources precedent. Three alternatives were rejected. Reusing `sources.conflicts` would give a winning source a second meaning as an owning Epic. Two root keys would add a second acceptance surface for one Draft step. Recording exceptions on dependency entries would leave live links that are outside `dependencies` unable to carry one.
 
-Version 1.7.0 changes how a Draft reads Jira and leaves every approved manifest valid.
+Version 1.8.0 changes how a Draft reads Jira and leaves every approved manifest valid.
 
 - A Draft reads the Epic's children in one bulk query where the host allows it, with targeted deep reads otherwise.
 - It reads a template asset only when it writes a description on that template.

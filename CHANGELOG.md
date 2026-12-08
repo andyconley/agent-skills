@@ -2,6 +2,24 @@
 
 All notable changes to agent-skills are generated from Conventional Commits. Longer design context belongs in the documentation changed by the release.
 
+## [1.9.1](https://github.com/andyconley/agent-skills/compare/v1.9.0...v1.9.1) (2026-11-17)
+
+### Documentation
+
+* **workbreakdown:** improve card writing and sizing guidance ([8afc840](https://github.com/andyconley/agent-skills/commit/8afc840b66deda6ce70b1a50bc9e292c8c144583))
+
+## [1.9.0](https://github.com/andyconley/agent-skills/compare/v1.8.1...v1.9.0) (2026-11-03)
+
+### Features
+
+* **reasoning-critique:** add portable decision review skill ([#24](https://github.com/andyconley/agent-skills/issues/24)) ([6da7ebf](https://github.com/andyconley/agent-skills/commit/6da7ebf161e2bd0e30ae975d8594a3c2d553bd34))
+
+## [1.8.1](https://github.com/andyconley/agent-skills/compare/v1.8.0...v1.8.1) (2026-10-02)
+
+### Documentation
+
+* **workbreakdown:** rename the Story lifecycle gate to SOLUTION READY ([#23](https://github.com/andyconley/agent-skills/issues/23)) ([5afff2a](https://github.com/andyconley/agent-skills/commit/5afff2a256f1842bc7c75aab658c88a97987f9cb))
+
 ## [1.8.0](https://github.com/andyconley/agent-skills/compare/v1.7.0...v1.8.0) (2026-09-25)
 
 ### Features

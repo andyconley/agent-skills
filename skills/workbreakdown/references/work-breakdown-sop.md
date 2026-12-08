@@ -122,7 +122,7 @@ In a Draft where cross-Epic consolidation ran, and in every Review, check every 
 ## Sizing and refinement
 
 - Create known work early so the milestone can be forecast. Mark estimates as provisional while blocking Spikes remain open.
-- Size each Spike or Task so its completion can be forecast and it finishes with verifiable evidence. Split an item when its completion cannot be observed.
+- Size each Spike or Task so its completion can be forecast and it finishes with verifiable evidence. Use one independently verifiable outcome per card: a functionality, artifact, bounded decision, or operational result. A few developer-days is a useful implementation sizing target, not a requirement to split a coherent outcome into procedural sub-steps. Split an item when its completion cannot be observed.
 - Treat five points as a review trigger. Check whether the item contains multiple outcomes or decisions.
 - Do not split work only to reduce an estimate. Each resulting item needs its own completion state.
 - Estimate enough work to forecast the milestone.
@@ -148,7 +148,7 @@ Each Story must include:
 - the smallest set of operational signals and business metrics that proves the Story outcome or an operational decision, including where each signal will be implemented
 - packaging or deployment evidence
 
-At `IMPLEMENTATION READY`, the documentation, test, and instrumentation plans must be specific enough to execute. The artifacts do not need to exist, pass, or emit yet. The intended environment may remain unknown when the gap is recorded.
+At `SOLUTION READY`, the documentation, test, and instrumentation plans must be specific enough to execute. The artifacts do not need to exist, pass, or emit yet. The intended environment may remain unknown when the gap is recorded.
 
 Before `IN REVIEW`, each mapped automated integration or functional test must pass, instrumentation must be implemented and produce observed output in a named representative environment, and appropriate documentation must be published, updated, or reviewed and confirmed current. Evidence must be linked. Unit tests and manual demonstrations are supplemental; neither replaces automated integration or functional tests.
 
