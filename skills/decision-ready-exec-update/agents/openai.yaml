@@ -1,0 +1,14 @@
+interface:
+  display_name: Decision-ready exec update
+  short_description: Write actionable, one-screen leadership updates
+  default_prompt: Use $decision-ready-exec-update to draft a one-screen update from
+    these notes.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
