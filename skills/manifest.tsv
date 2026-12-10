@@ -3,3 +3,4 @@ humanizer	Rewrite engineering or personal prose, or audit patterns without rewri
 doc-flow-review	Review document flow and argument support with default construction sweeps, strict reader feedback, and optional Vale linting.
 workbreakdown	Draft, review, audit, or explicitly apply concise versioned Jira milestone breakdowns through a complete YAML manifest and verified dependency graph.
 reasoning-critique	Challenge decisions with counter-cases, assumptions, alternatives, and evidence that would change the conclusion.
+decision-ready-exec-update	Draft one-screen leadership updates with customer impact, tradeoffs, decision owners, and deadlines.

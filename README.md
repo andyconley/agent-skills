@@ -12,6 +12,7 @@ For the deeper strategy, theory, and repo map, see [docs/README.md](docs/README.
 
 | Skill | Use it for | Do not use it for |
 | --- | --- | --- |
+| `decision-ready-exec-update` | One-screen leadership status with customer impact, decision owners, deadlines, and tradeoffs | Detailed engineering recaps or sending updates |
 | `doc-flow-review` | Structure, information order, progressive disclosure, argument, and depth | Copyediting, fact-checking, or rewriting prose |
 | `humanizer` | Engineering rewrites, personal edits, and pattern audits | Structural review or changing protected requirements |
 | `reasoning-critique` | Decisions, counter-cases, assumptions, alternatives, and pivot evidence | Document structure review, prose editing, or factual audits |
