@@ -2,6 +2,12 @@
 
 All notable changes to agent-skills are generated from Conventional Commits. Longer design context belongs in the documentation changed by the release.
 
+## [1.10.0](https://github.com/andyconley/agent-skills/compare/v1.9.1...v1.10.0) (2026-12-10)
+
+### Features
+
+* **skills:** add decision-ready executive update ([#27](https://github.com/andyconley/agent-skills/issues/27)) ([375fe5c](https://github.com/andyconley/agent-skills/commit/375fe5c4646bb963764aaa40b9a05b73396c6fea))
+
 ## [1.9.1](https://github.com/andyconley/agent-skills/compare/v1.9.0...v1.9.1) (2026-11-17)
 
 ### Documentation
