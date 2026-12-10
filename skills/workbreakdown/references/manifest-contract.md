@@ -302,6 +302,15 @@ sources:
       winner: WORK-203
       material: true
       stale: true
+    - claim: State reads include archived cells.
+      sources:
+        - ref: docs/design/state.md
+          date: "2026-01-10"
+        - ref: EPIC-200
+          date: "2026-03-02"
+      winner: EPIC-200
+      material: true
+      stale: true
 children:
   - ref: choose-transport
     type: Spike
@@ -387,7 +396,7 @@ shaping records the answers that shaped the Draft. Its entries are spike_shape, 
 sources records what the Draft read and how it resolved disagreements between sources. Its keys are jira_context, existing_children, and conflicts, and each is optional.
 
 - jira_context is present or absent.
-- existing_children lists each existing Epic child the Draft read, as jira_key plus read. read is a nonempty subset of description, amendments, status, links, and link_history, with no repeats. existing_children must be empty or omitted when jira_context is absent.
+- existing_children lists each existing Epic child the Draft read, as jira_key plus read. read is a nonempty subset of description, amendments, status, links, and link_history, with no repeats. A child read in full lists all five. A child that was only listed lists status and links, plus description when the list returned it or the Draft fetched it. existing_children must be empty or omitted when jira_context is absent.
 - conflicts lists each disagreement between sources. A conflict contains claim, sources, winner, material, and stale.
   - claim is the nonempty statement the sources disagree on.
   - sources lists at least two entries with distinct refs, ignoring surrounding whitespace, each a ref and a valid ISO calendar date in `YYYY-MM-DD` form. Quote the date so YAML keeps it as text.
@@ -425,7 +434,7 @@ classification is an optional child key. Its keys are question, precedent, and p
   - location is the one path where the precedent lives. It is required when verdict is found and optional otherwise.
 - placeholder is allowed only on a Task bound to jira-task-placeholder-v3, and in schema 4 that template requires it. It contains only defined_by, which is either the ref of a Spike child in the same manifest or an existing Jira key.
 
-A child bound to jira-spike-design-v3 or jira-spike-investigation-v3 states its question and precedent in its description in every schema. In schema 4 it also requires classification.question and classification.precedent, and the description's question and precedent must equal them. A verdict of none is a finding, not filler, so the description quality rules do not reject it. Its reviewers name people from a source or a shaping answer. When nobody is known, omit reviewers and record the gap in unknowns.
+A child bound to jira-spike-design-v3 or jira-spike-investigation-v3 states its question and precedent in its description in every schema. In schema 4 it also requires classification.question and classification.precedent, and the description's question and precedent must equal them. A verdict of none is a finding, not filler, so the description quality rules do not reject it. Its reviewers name people from a source or a shaping answer. Write reviewers as a YAML list with one name per entry, such as `[API owner, Data owner]`, never as one comma-joined string. When nobody is known, omit reviewers and record the gap in unknowns.
 
 A Task bound to jira-task-placeholder-v3 holds undesigned work. Its summary starts with `[PLACEHOLDER] `, and no other template may use that prefix in a summary the manifest sets. An existing card whose live summary already carries the prefix is verified as it is. It carries no estimate. Its description's defined_by names a Spike ref in the manifest or an existing Jira key, and in schema 4 it equals classification.placeholder.defined_by. The description quality rules apply to it in full.
 
@@ -460,6 +469,12 @@ Version 1.6.0 adds the optional consolidation block and Audit's semantic link fi
 - Audit returns a findings block for semantic link defects and classifies each link's history.
 
 Decision: cross-Epic ownership, milestone order, and order exceptions share one optional schema-4 key, following the sources precedent. Three alternatives were rejected. Reusing `sources.conflicts` would give a winning source a second meaning as an owning Epic. Two root keys would add a second acceptance surface for one Draft step. Recording exceptions on dependency entries would leave live links that are outside `dependencies` unable to carry one.
+
+Version 1.8.0 changes how a Draft reads Jira and leaves every approved manifest valid.
+
+- A Draft reads the Epic's children in one bulk query where the host allows it, with targeted deep reads otherwise.
+- It reads a template asset only when it writes a description on that template.
+- When Jira evidence decides a conflict, the conflict names that evidence as the winner, under the recency rule.
 
 ## Child invariants
 
@@ -509,7 +524,7 @@ If exact placement among all live children matters, use full-live-order and incl
 
 ## Draft output
 
-Before returning a Draft, check every description against its template's required keys and every manifest invariant in this contract, and fix any gap. Check that no value contains an angle-bracket token such as `<resource>`: name the actual value, or record the gap in `unknowns`. Do not return a manifest you have not checked. Parse the manifest as YAML, and apply the quoting rule above to every value, including values inside lists and nested maps. When the check finds a gap, rewrite the manifest itself. Never add a field the contract does not name, and never append a correction after the manifest. Every precedent lists at least one searched location.
+Check each child while you write it, and fix any gap before moving on. Check its description against its template's required keys, and check the child invariants in this contract. Check that no value contains an angle-bracket token such as `<resource>`: name the actual value, or record the gap in `unknowns`. Every precedent lists at least one searched location. After the last child, check the dependency and rank invariants and every root block against this contract. Check that each conflict's winner is the latest-dated deciding evidence, or the kind an asked `source_order` ranks first, and that the Epic or card whose change decided it is a listed source. Then parse the manifest once as YAML, and apply the quoting rule above to every value, including values inside lists and nested maps. Do not return a manifest you have not checked. When the check finds a gap, rewrite the manifest itself. Never add a field the contract does not name, and never append a correction after the manifest.
 
 Return:
 

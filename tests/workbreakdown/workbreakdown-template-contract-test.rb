@@ -599,6 +599,11 @@ no_reviewer_names = clone(set4)
 schema4_child(no_reviewer_names, "choose-transport")["fields"]["description"]["reviewers"] = []
 expect_error("Spike reviewers must name people") { validate_manifest(no_reviewer_names, index, registry) }
 
+# A Draft once wrote the reviewers as one comma-joined string; the contract requires a list.
+joined_reviewer_names = clone(set4)
+schema4_child(joined_reviewer_names, "choose-transport")["fields"]["description"]["reviewers"] = "API owner, Data owner"
+expect_error("Spike reviewers must name people") { validate_manifest(joined_reviewer_names, index, registry) }
+
 missing_precedent_key = clone(set4)
 schema4_child(missing_precedent_key, "measure-staleness")["fields"]["description"].delete("precedent")
 expect_error("missing description key") { validate_manifest(missing_precedent_key, index, registry) }
@@ -898,6 +903,15 @@ expect_error("schema-4 Spike requires classification question and precedent") { 
 example = YAML.safe_load(File.read(File.join(SKILL, "references", "manifest-contract.md"))[/^## Schema 4:.*?^~~~yaml\n(.*?)^~~~$/m, 1])
 assert(example.dig("template_set", "version") == registry["default_set_version"], "schema 4 example is not on the default template set")
 validate_consolidation(example.fetch("consolidation"), example.dig("scope", "epic_key"), example["children"], example["dependencies"])
+# The example's conflicts attribute the win to the latest-dated Jira evidence, and one of them names the Epic.
+validate_sources(example.fetch("sources"))
+example_conflicts = example.dig("sources", "conflicts")
+assert(example_conflicts.any? { |conflict| conflict["winner"] == example.dig("scope", "epic_key") }, "schema 4 example has no conflict the Epic wins")
+example_conflicts.each do |conflict|
+  latest_date = conflict["sources"].map { |source| source["date"] }.max
+  latest_refs = conflict["sources"].select { |source| source["date"] == latest_date }.map { |source| source["ref"] }
+  assert(latest_refs.include?(conflict["winner"]), "schema 4 example conflict winner is not its latest-dated source: #{conflict["claim"]}")
+end
 example["children"].each do |child|
   both = child.dig("classification", "placeholder") && child.dig("classification", "precedent", "verdict") == "found"
   assert(!both, "schema 4 example gives a placeholder a found precedent")
