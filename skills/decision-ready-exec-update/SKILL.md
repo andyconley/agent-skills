@@ -19,4 +19,4 @@ Write for a leader who knows the goal but not the project details. Give them wha
 
 Keep it to one short screen: roughly 5–8 bullets or fewer if the facts fit. Use plain language and omit empty sections, generic headings, effort narration, and engineering details that don't change what the reader understands or decides. Draft only unless sending is explicitly requested.
 
-A detail earns its place if it explains what changes for customers or what it takes to act. For example: “Twelve customer sites need a fix. Eight already have staff onsite; four need a visit.” That split matters to a rollout decision; the underlying ticket numbers don't.
+Keep details that explain customer impact or make a decision easier. For example: “Twelve customer sites need a fix. Eight already have staff onsite; four need a visit.” That split matters to a rollout decision; the underlying ticket numbers don't.
