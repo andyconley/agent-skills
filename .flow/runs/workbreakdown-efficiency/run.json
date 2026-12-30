@@ -1,0 +1,75 @@
+{
+  "approved_artifact_digests": {
+    "acceptance_criteria": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa",
+    "orchestration_manifest": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f",
+    "requirements": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84",
+    "shaper_intent": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902",
+    "solution": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1"
+  },
+  "artifacts": {
+    "acceptance_criteria": ".flow/runs/workbreakdown-efficiency/acceptance-criteria.md",
+    "handoff": ".flow/runs/workbreakdown-efficiency/implementation-handoff.md",
+    "orchestration_manifest": ".flow/runs/workbreakdown-efficiency/orchestration.json",
+    "plan": ".flow/runs/workbreakdown-efficiency/plan.md",
+    "requirements": ".flow/runs/workbreakdown-efficiency/definition.md",
+    "shaper_intent": ".flow/runs/workbreakdown-efficiency/shaper-intent.json",
+    "solution": ".flow/runs/workbreakdown-efficiency/solution.md",
+    "validation_plan": ".flow/runs/workbreakdown-efficiency/validation-plan.md"
+  },
+  "created_at": "2026-09-25T20:10:30Z",
+  "delivery": {
+    "charter_digest": "c1caed4e1cde0a2fe2d2ae2a4f3b468509230d699754c3d1e3475171586f8884",
+    "charter_id": "delivery-0ac95047730ba88e19dd",
+    "delivery_artifact_dir": "delivery/c1caed4e1cde0a2fe2d2ae2a4f3b468509230d699754c3d1e3475171586f8884",
+    "handoff_digest": "d306764abdbd29e42534e0b3012fe11d0f8ace1cff1807b5d18465e91f2b0dbc",
+    "lead_claim_digest": "22222e3eb7b4b49bc4f3ae8903fb677efc33ded7ec1bcc4cfbbf6238c13ed447",
+    "lead_claim_path": "delivery/c1caed4e1cde0a2fe2d2ae2a4f3b468509230d699754c3d1e3475171586f8884/lead-claim.json",
+    "logical_delivery_attempt_id": "logical-c1caed4e1cde0a2fe2d2",
+    "owner_generation": 1,
+    "owner_status": "active",
+    "shaper_contract_digest": "899798f9c485b4fef08d911fa351651db1a721163fe85f4ae11c25467be796e7",
+    "shaper_contract_id": "shaper-406fac3b4e846a501528",
+    "source_digests": {
+      "acceptance_criteria": {
+        "path": ".flow/runs/workbreakdown-efficiency/acceptance-criteria.md",
+        "sha256": "897ac9b4f3164349b0f1407ac5b569307b2c6dd43ae01e7fb94defd724d789fa"
+      },
+      "orchestration_manifest": {
+        "path": ".flow/runs/workbreakdown-efficiency/orchestration.json",
+        "sha256": "cd238cafc553717b214604d277f38188e9672c88dd0f8b0b64071e5f3a91181f"
+      },
+      "requirements": {
+        "path": ".flow/runs/workbreakdown-efficiency/definition.md",
+        "sha256": "fc6faba1a2fe11a9c55bc715e50ec0713204dbe2012f8301e99d9d7247b78d84"
+      },
+      "shaper_intent": {
+        "path": ".flow/runs/workbreakdown-efficiency/shaper-intent.json",
+        "sha256": "d2357c0d304707f55c0c6f0d7b95777ba29603895b8b9873b7dd7a168858a902"
+      },
+      "solution": {
+        "path": ".flow/runs/workbreakdown-efficiency/solution.md",
+        "sha256": "70433f3f75684932b6fe49ab410a2030d1b912398168f165c77412217c7938a1"
+      }
+    }
+  },
+  "dispositions": {
+    "risk": "owned"
+  },
+  "gates": {
+    "approve-definition": "2026-09-25T20:45:07Z",
+    "approve-plan": "2026-09-25T21:39:26Z",
+    "approve-solution": "2026-09-25T21:00:11Z",
+    "start-definition": "2026-09-25T20:10:30Z",
+    "start-implementation": "2026-09-25T21:39:37Z",
+    "start-plan": "2026-09-25T21:14:33Z",
+    "start-solution": "2026-09-25T20:45:08Z"
+  },
+  "lane": "implement",
+  "last_event": "start-implementation",
+  "phase": "implementing",
+  "protocol_revision": 2,
+  "schema_version": 1,
+  "state": "implementing",
+  "updated_at": "2026-09-25T21:39:37Z",
+  "work_id": "workbreakdown-efficiency"
+}

@@ -2,6 +2,8 @@
 
 The registry at `assets/jira-templates/registry.yaml` is the source of truth for template identity, version, issue type, variant, required keys, conditional keys, and asset hash.
 
+A Draft reads a template asset only when its manifest writes a description on that template: a proposed child, an `update` child that changes its description, or an Epic update. It reads each asset at most once. To verify an existing child or Epic, take the required keys and hash from `registry.yaml`.
+
 Read [ticket-quality-and-completion.md](ticket-quality-and-completion.md) before drafting or reviewing any description. Its content rules apply to every template set.
 
 ## Selection

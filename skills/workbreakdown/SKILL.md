@@ -1,11 +1,11 @@
 ---
 name: workbreakdown
-description: Breaks milestone Epics into direct-child Spikes, Tasks, and Stories with observable completion states, concise versioned descriptions, a YAML manifest, hard dependency edges, and verified Jira reconciliation. Use when drafting, reviewing, auditing, or explicitly applying work below an ER or Initiative. Do not use for portfolio hierarchy or unreviewed Jira changes. Version 1.7.1.
+description: Breaks milestone Epics into direct-child Spikes, Tasks, and Stories with observable completion states, concise versioned descriptions, a YAML manifest, hard dependency edges, and verified Jira reconciliation. Use when drafting, reviewing, auditing, or explicitly applying work below an ER or Initiative. Do not use for portfolio hierarchy or unreviewed Jira changes. Version 1.8.0.
 ---
 
 # Work Breakdown
 
-**Version: 1.7.1.** When asked which version is running, report this value exactly. Do not infer a version from Git history or the host application.
+**Version: 1.8.0.** When asked which version is running, report this value exactly. Do not infer a version from Git history or the host application.
 
 Break milestone work into items that can be owned, estimated, sequenced, and proven complete.
 
@@ -23,13 +23,13 @@ Spikes, Tasks, and Stories are direct Epic children. Represent delivery sequence
 
 Read [references/work-breakdown-sop.md](references/work-breakdown-sop.md) in every mode. It owns issue classification, sizing, Story acceptance, refinement, and graph-quality rules.
 
-Read [references/jira-description-templates.md](references/jira-description-templates.md) when drafting, reviewing, or applying Jira descriptions. It owns template selection, content authorization, and rendering rules. The bundled templates live under `assets/jira-templates/`.
+Read [references/jira-description-templates.md](references/jira-description-templates.md) when drafting, reviewing, or applying Jira descriptions. It owns template selection, content authorization, and rendering rules. The bundled templates live under `assets/jira-templates/`. A Draft reads a bundled template only when its manifest writes a description on it.
 
 Read [references/ticket-quality-and-completion.md](references/ticket-quality-and-completion.md) in every mode. It owns anti-bloat checks, shared completion profiles, Story lifecycle gates, and exception evidence.
 
 ## Select one mode
 
-- **Draft:** Propose a breakdown from source material and available Jira context. Do not change Jira. Read existing work first: reconcile every proposed item against the Epic's existing children under the SOP's source-authority rules. Without Jira context, emit schema 2 and state that design claims are unverified. Read [references/manifest-contract.md](references/manifest-contract.md). Check every description against its template's required keys before returning the manifest. Run the SOP's cross-Epic consolidation check unless the request opts out. Before drafting, collect the shaping answers under the SOP's shaping questions and record each with its source. Always return the Jira context line, Epic outcome, reconciliation table, material conflicts, shaping answers and run mode, divergence list, consolidation result, child table, complete YAML manifest, dependency edge list or graph, graph checks, and material questions.
+- **Draft:** Propose a breakdown from source material and available Jira context. Do not change Jira. Read existing work first. Read the Epic's children in one bulk query where the host allows it, with targeted deep reads otherwise. Reconcile every proposed item against them under the SOP's source-authority rules. Without Jira context, emit schema 2 and state that design claims are unverified. Read [references/manifest-contract.md](references/manifest-contract.md). Check each child against its template's required keys while writing it, then check the root blocks and parse the manifest once. Run the SOP's cross-Epic consolidation check unless the request opts out. Before drafting, collect the shaping answers under the SOP's shaping questions and record each with its source. Always return the Jira context line, Epic outcome, reconciliation table, material conflicts, shaping answers and run mode, divergence list, consolidation result, child table, complete YAML manifest, dependency edge list or graph, graph checks, and material questions.
 - **Review:** Check an existing breakdown or manifest. Do not change Jira or redesign valid work. Read [references/manifest-contract.md](references/manifest-contract.md). Return only material defects, lifecycle eligibility, the smallest corrections, and a corrected edge list when edges change. Check edges between milestone Epics against milestone order, taken as the SOP's cross-Epic consolidation takes it, and against recorded exceptions from the manifest's `consolidation` block or an approved decision record supplied with the request.
 - **Audit:** Inspect live Jira or a supplied export. Do not change Jira. Read [references/jira-change-protocol.md](references/jira-change-protocol.md). Return the hierarchy, item table, edge list, graph defects, ticket-quality findings, Story lifecycle eligibility, semantic link findings, and smallest proposed change set.
 - **Apply:** Reconcile Jira to one specific approved manifest. Read both [references/manifest-contract.md](references/manifest-contract.md) and [references/jira-change-protocol.md](references/jira-change-protocol.md). Apply only after the user directly authorizes the exact manifest revision.
