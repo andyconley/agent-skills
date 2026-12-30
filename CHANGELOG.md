@@ -2,6 +2,12 @@
 
 All notable changes to agent-skills are generated from Conventional Commits. Longer design context belongs in the documentation changed by the release.
 
+## [1.11.0](https://github.com/andyconley/agent-skills/compare/v1.10.0...v1.11.0) (2026-12-30)
+
+### Features
+
+* **humanizer:** unify writing policy and clarify static descriptions ([d94a821](https://github.com/andyconley/agent-skills/commit/d94a821162694c8bbae8c74ee17b09715a14a0cc))
+
 ## [1.10.0](https://github.com/andyconley/agent-skills/compare/v1.9.1...v1.10.0) (2026-12-10)
 
 ### Features
