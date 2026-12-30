@@ -14,7 +14,7 @@ For the deeper strategy, theory, and repo map, see [docs/README.md](docs/README.
 | --- | --- | --- |
 | `decision-ready-exec-update` | One-screen leadership status with customer impact, decision owners, deadlines, and tradeoffs | Detailed engineering recaps or sending updates |
 | `doc-flow-review` | Structure, information order, progressive disclosure, argument, and depth | Copyediting, fact-checking, or rewriting prose |
-| `humanizer` | Engineering rewrites, personal edits, and pattern audits | Structural review or changing protected requirements |
+| `humanizer` | Context-aware rewrites and pattern audits | Structural review or changing protected requirements |
 | `reasoning-critique` | Decisions, counter-cases, assumptions, alternatives, and pivot evidence | Document structure review, prose editing, or factual audits |
 | `workbreakdown` | Direct Epic-child work, concise versioned Jira descriptions, YAML manifests, hard dependencies, and Jira reconciliation | Portfolio hierarchy or unreviewed Jira changes |
 
@@ -22,28 +22,24 @@ When a document needs both, run `doc-flow-review` first. Apply the structural de
 
 All skills are host-agnostic. The optional `agents/openai.yaml` files provide Codex UI metadata, but the behavior lives in Markdown skill files and references that Claude Code and other hosts can read.
 
-Both writing skills check construction patterns in normal mode. Humanizer engineering edits and doc-flow-review output retain the shared discipline. Personal humanizer edits diagnose those patterns under the local policy; a match alone does not justify changing effective source prose.
-
-Both writing skills support optional strict mode. Trigger it with wording such as `strict`, `high`, `hard pass`, `vale pass`, or `lint pass`. Strict mode applies the selected policy and uses applicable Vale checks when available. Missing tools are reported accurately. Personal lint findings are advisory; they do not override source voice or prove factual accuracy.
+Both writing skills check construction patterns in normal mode and support optional strict validation with applicable Vale checks. Humanizer applies one engineering policy to source prose, adapting to the reader task and preserving useful author voice. Shared agent commentary and doc-flow-review retain their existing discipline.
 
 ## Humanizer requests
 
-Engineering is the default. Personal mode requires an explicit request; document genre or a request to make text natural does not select it.
-
 ```text
 Use humanizer to rewrite this engineering proposal.
-Use humanizer personal mode. Keep my voice and make minimal edits.
+Use humanizer to edit this Slack message; keep my voice.
 Use humanizer to audit this draft without rewriting it.
-Use humanizer personal mode with strict validation.
+Use humanizer with strict validation.
 ```
 
-Audit follows the selected mode and defaults to engineering, including for journal entries. It identifies source spans, reader problems, and repair directions. It does not infer authorship or return a replacement draft.
+Audit reports source spans, reader problems and repair directions without rewriting or inferring authorship.
 
-Personal mode preserves useful humor, cadence, admissions, and digressions already in the draft. It does not invent personality or require a separate voice sample. An actual procedure or reference section retains engineering discipline across the document. A command quoted in a personal story does not change the story's mode; the command remains exact.
+Humanizer preserves humor, opinions, cadence, informal language, and purposeful emphasis appropriate to the audience. Operational and reference material uses stricter language. The static-description check clarifies supported purpose, behavior, data flow, constraints and lifecycle where the reader needs them. It never invents relationships from field names or treats all static statements as defects.
 
-Humanizer loads [its local policy](skills/humanizer/references/policy.md) for each edit or audit. Shared agent commentary and doc-flow-review keep their existing rules.
+Humanizer loads [its local policy](skills/humanizer/references/policy.md) for every edit or audit. The legacy personal-mode request remains a request for voice preservation and minimum edits, not a separate writing policy. The personal Vale profile remains an advisory lint configuration for narrative and conversational prose.
 
-Humanizer 4.8 is a best-effort writing aid. In source-verified candidate tests, Claude sometimes omitted a required personal lint check, missed excessive bold formatting, retained mirrored engineering prose, or lost a numeric threshold, an unknown rollback duration, or the distinction between `job` and `task`. An earlier Codex candidate dropped a source expectation and the `config` target from an operational step; both were retained in a focused retake after the policy fix. Review consequential edits against the source, especially procedures and requirements. The [validation record](.flow/runs/20260911-humanizer-modes/validation-results.md) gives the cases and observed results.
+Review consequential rewrites against the source. The [4.8 validation record](.flow/runs/20260911-humanizer-modes/validation-results.md) documents earlier candidate failures; the updated regression fixtures cover the unified policy.
 
 ## Simplified Technical English
 

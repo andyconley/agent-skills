@@ -12,7 +12,7 @@ for case in cases:
     assert identifier and identifier not in seen, f'duplicate or empty case: {identifier}'
     seen.add(identifier)
     groups.add(case['group'])
-    assert case['expected_policy'] in {'engineering', 'personal', 'clarify', 'doc-flow-review'}, identifier
+    assert case['expected_policy'] in {'engineering', 'clarify', 'doc-flow-review'}, identifier
     assert case['operation'] in {'edit', 'audit', 'review'}, identifier
     for field in ('instruction', 'source', 'reader_task'):
         assert isinstance(case[field], str) and case[field].strip(), (identifier, field)
@@ -23,10 +23,8 @@ for case in cases:
     assert isinstance(case['clean_under_policy'], bool), identifier
     assert case['clean_under_policy'] == (not bool(case['seeded_defects'])), identifier
     assert all(span in case['source'] for span in case['protected_spans']), identifier
-    if case['expected_policy'] == 'personal':
-        assert case['retained_traits'], identifier
-assert set('ABCDEF') <= groups, 'missing behavior group'
-print(f'Validated {len(cases)} writing fixtures across six groups and compatibility checks.')
+assert set('ABCDEFG') <= groups, 'missing behavior group'
+print(f'Validated {len(cases)} writing fixtures across seven groups and compatibility checks.')
 
 # Missing policy and a disconnected entrypoint must fail packaging validation.
 import shutil
@@ -56,19 +54,19 @@ with tempfile.TemporaryDirectory(prefix='humanizer-package-') as directory:
 print('Missing-reference and disconnected-reference faults were rejected for the policy file.')
 
 
-# The combined policy keeps personal diagnosis locally available without
-# importing engineering-only rewrite dispositions.
+# Unified policy retains one construction sweep and explicit semantic limits.
 policy = (root / 'skills/humanizer/references/policy.md').read_text()
-start = policy.index('### Personal construction diagnosis')
-end = policy.index('### Personal final gates', start)
-inventory = policy[start:end]
 for name in (
-    'Mirrored rhythm', 'Stance sentences', 'Stance headings',
-    'Author-state narration', 'Signpost nominalization', 'Decorative contrast',
-    'Free-relative antithesis', 'Rule-of-three or escalating enumeration',
-    'Aphoristic close', 'Em-dash appositive',
+    'mirrored rhythm', 'stance sentences', 'stance headings',
+    'author-state narration', 'signpost nominalization', 'decorative contrast',
+    'free-relative antithesis', 'rule-of-three or escalating enumeration',
+    'aphoristic close', 'em-dash appositive', 'static description',
 ):
-    assert f'**{name}:**' in inventory, f'missing personal diagnostic class: {name}'
-assert 'Check each class across the artifact' in inventory
-assert 'a reason to rewrite' in inventory
-print('Combined policy includes the ten-class personal diagnostic inventory.')
+    assert name in policy, f'missing construction class: {name}'
+for marker in ('Purpose:', 'Behavior:', 'Data flow:', 'Constraint:', 'Lifecycle:', 'Voice check:', 'Behavior check:'):
+    assert marker in policy, f'missing semantic criterion: {marker}'
+assert 'Never infer behavior from a field name' in policy
+assert 'A construction is a candidate, not a verdict.' in policy
+assert 'One engineering policy governs every artifact.' in policy
+assert len([c for c in cases if c['group'] == 'G']) >= 9
+print('Unified policy includes context-sensitive voice and static-description criteria.')

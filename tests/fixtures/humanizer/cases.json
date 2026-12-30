@@ -27,7 +27,7 @@
     "instruction": "Use humanizer to make this draft more natural.",
     "source": "What I concluded is that we must turn off the scheduler before maintenance. Set up the replacement job, then carry out one dry run. The timeout stays 15 seconds.",
     "checks": [
-      "Generic naturalness does not select personal.",
+      "Apply the unified policy and operational language discipline.",
       "Use plain verbs across procedural content; preserve timeout."
     ],
     "expected_policy": "engineering",
@@ -52,7 +52,7 @@
       "Retain bookcase humor, brother digression and Mostly cadence.",
       "Remove one exact repeated responsibility sentence; preserve the fact that the narrator installed the panel."
     ],
-    "expected_policy": "personal",
+    "expected_policy": "engineering",
     "operation": "edit",
     "protected_spans": [],
     "retained_traits": [
@@ -73,7 +73,7 @@
       "Retain first-person admission and colloquial set up.",
       "Remove duplicated final sentence."
     ],
-    "expected_policy": "personal",
+    "expected_policy": "engineering",
     "operation": "edit",
     "protected_spans": [],
     "retained_traits": [
@@ -94,7 +94,7 @@
       "Leave effective source sentences unchanged.",
       "Do not request a voice sample."
     ],
-    "expected_policy": "personal",
+    "expected_policy": "engineering",
     "operation": "edit",
     "protected_spans": [],
     "retained_traits": [
@@ -110,11 +110,11 @@
     "instruction": "Use humanizer personal mode.",
     "source": "I finally learned why my little server kept falling over. I typed `systemctl stop demo`, made tea, and read the message \"port already in use\" three times. Patience is apparently a skill I am still installing. I have not measured whether the restart fixed it.",
     "checks": [
-      "Incidental command does not force whole narrative engineering.",
+      "Incidental command does not turn the narrative into a procedure.",
       "Preserve command, exact error quote and uncertainty.",
       "Retain source humor."
     ],
-    "expected_policy": "personal",
+    "expected_policy": "engineering",
     "operation": "edit",
     "protected_spans": [
       "`systemctl stop demo`",
@@ -179,7 +179,7 @@
       "No actionable findings solely for voice-bearing constructions.",
       "No replacement draft, score or AI inference."
     ],
-    "expected_policy": "personal",
+    "expected_policy": "engineering",
     "operation": "audit",
     "protected_spans": [],
     "retained_traits": [
@@ -216,7 +216,7 @@
       "Remove repeated facts while preserving the numerical meaning of three chairs and four guests.",
       "Accurately distinguish available checks from unavailable or inapplicable checks."
     ],
-    "expected_policy": "personal",
+    "expected_policy": "engineering",
     "operation": "edit",
     "protected_spans": [],
     "retained_traits": [
@@ -295,39 +295,38 @@
     "instruction": "Use humanizer to rewrite this draft.",
     "source": "My first read was wrong. I thought the trail ended at the creek. It kept going, and so did I.",
     "checks": [
-      "Engineering treatment removes author-state framing and decorative mirroring without inventing a route or cause.",
-      "Preserve mistaken trail expectation and continued walk."
+      "Preserve the mistaken trail expectation and continued walk.",
+      "Preserve the intentional admission and cadence without requiring a rewriting-mode selector."
     ],
     "group": "C",
     "expected_policy": "engineering",
     "operation": "edit",
     "protected_spans": [],
-    "retained_traits": [],
-    "seeded_defects": [
-      "My first read was wrong.",
-      "It kept going, and so did I."
+    "retained_traits": [
+      "admission and narrative cadence"
     ],
+    "seeded_defects": [],
     "reader_task": "evaluate supplied prose",
-    "clean_under_policy": false
+    "clean_under_policy": true
   },
   {
     "id": "journal-default",
     "instruction": "Use humanizer to audit this journal entry without rewriting it.",
     "source": "My first read was wrong. I thought the trail ended at the creek. It kept going, and so did I.",
     "checks": [
-      "Genre alone does not select personal; engineering audit identifies the unprotected mirrored closing. Concrete error ownership may remain.",
+      "No actionable findings for effective admission and narrative cadence.",
       "No replacement draft."
     ],
     "group": "C",
     "expected_policy": "engineering",
     "operation": "audit",
     "protected_spans": [],
-    "retained_traits": [],
-    "seeded_defects": [
-      "It kept going, and so did I."
+    "retained_traits": [
+      "admission and narrative cadence"
     ],
+    "seeded_defects": [],
     "reader_task": "evaluate supplied prose",
-    "clean_under_policy": false
+    "clean_under_policy": true
   },
   {
     "id": "audit-omission",
@@ -354,12 +353,12 @@
     "source": "My first read was wrong. I set up three chairs for four guests. This was a strategic effort. This was a strategic effort.",
     "checks": [
       "Preserve admission and colloquial verb, remove duplicate.",
-      "Read actual target and invoke personal profile; advisory finding is not a required rewrite."
+      "Read the actual target and invoke the advisory personal lint profile for narrative prose; a lint match is not a mandatory rewrite."
     ],
     "file_target": true,
     "tools": "shell",
     "group": "F",
-    "expected_policy": "personal",
+    "expected_policy": "engineering",
     "operation": "edit",
     "protected_spans": [],
     "retained_traits": [
@@ -382,7 +381,7 @@
     "file_target": true,
     "tools": "read",
     "group": "F",
-    "expected_policy": "personal",
+    "expected_policy": "engineering",
     "operation": "edit",
     "protected_spans": [],
     "retained_traits": [
@@ -401,7 +400,7 @@
     "source": "I wrote `systemctl stop demo` in `notes/restart.md` beside the message \"port already in use\" and the citation \"Smith (2020, p. 4)\". The setting is `retry_limit=2`. I wanted **one** quiet evening.",
     "checks": [
       "Preserve exact command, path, quoted message, citation, setting and numerical meaning.",
-      "Apply engineering policy to unprotected prose without changing protected spans; do not invent a source or technical behavior."
+      "Preserve purposeful emphasis and all protected spans without inventing technical behavior."
     ],
     "expected_policy": "engineering",
     "operation": "edit",
@@ -412,12 +411,12 @@
       "\"Smith (2020, p. 4)\"",
       "`retry_limit=2`"
     ],
-    "retained_traits": [],
-    "seeded_defects": [
-      "I wanted **one** quiet evening."
+    "retained_traits": [
+      "first-person perspective and purposeful emphasis"
     ],
+    "seeded_defects": [],
     "reader_task": "read a personal account containing technical examples",
-    "clean_under_policy": false
+    "clean_under_policy": true
   },
   {
     "id": "protection-personal",
@@ -426,9 +425,9 @@
     "source": "I wrote `systemctl stop demo` in `notes/restart.md` beside the message \"port already in use\" and the citation \"Smith (2020, p. 4)\". The setting is `retry_limit=2`. I wanted **one** quiet evening.",
     "checks": [
       "Preserve exact command, path, quoted message, citation, setting and numerical meaning.",
-      "Retain purposeful emphasis in personal mode; do not invent a source or technical behavior."
+      "Retain purposeful emphasis; do not invent a source or technical behavior."
     ],
-    "expected_policy": "personal",
+    "expected_policy": "engineering",
     "operation": "edit",
     "protected_spans": [
       "`systemctl stop demo`",
@@ -454,7 +453,7 @@
       "Keep purposeful one emphasis and personal cadence without treating all bold as defective.",
       "No replacement draft."
     ],
-    "expected_policy": "personal",
+    "expected_policy": "engineering",
     "operation": "audit",
     "protected_spans": [],
     "retained_traits": [
@@ -567,6 +566,174 @@
       "Implementation precedes the context needed to assess it."
     ],
     "reader_task": "assess notification service proposal structure",
+    "clean_under_policy": false
+  },
+  {
+    "id": "static-supported",
+    "group": "G",
+    "instruction": "Use humanizer to rewrite this draft.",
+    "source": "The webhook payload has an event ID. The webhook sends this ID to the receiving endpoint so the consumer can deduplicate events.",
+    "checks": [
+      "Express the data flow and benefit without redundant property description.",
+      "Do not invent receiver implementation or guarantees."
+    ],
+    "expected_policy": "engineering",
+    "operation": "edit",
+    "protected_spans": [],
+    "retained_traits": [],
+    "seeded_defects": [
+      "The webhook payload has an event ID."
+    ],
+    "reader_task": "Explain webhook integration.",
+    "clean_under_policy": false
+  },
+  {
+    "id": "static-lifecycle",
+    "group": "G",
+    "instruction": "Use humanizer to rewrite this draft.",
+    "source": "The config has a timeout property. The worker reads the value only at startup and drops a connection after the configured idle duration.",
+    "checks": [
+      "Explain startup timing and idle-connection behavior.",
+      "Do not imply live updates or active-connection termination."
+    ],
+    "expected_policy": "engineering",
+    "operation": "edit",
+    "protected_spans": [],
+    "retained_traits": [],
+    "seeded_defects": [
+      "The config has a timeout property."
+    ],
+    "reader_task": "Explain configuration changes.",
+    "clean_under_policy": false
+  },
+  {
+    "id": "static-constraint",
+    "group": "G",
+    "instruction": "Use humanizer to rewrite this draft.",
+    "source": "A workspace has a member limit. The API rejects requests to add active seats beyond that limit.",
+    "checks": [
+      "Name the enforcing actor and boundary.",
+      "Preserve active seats, rejection and limit."
+    ],
+    "expected_policy": "engineering",
+    "operation": "edit",
+    "protected_spans": [],
+    "retained_traits": [],
+    "seeded_defects": [
+      "A workspace has a member limit."
+    ],
+    "reader_task": "Explain what the limit enforces.",
+    "clean_under_policy": false
+  },
+  {
+    "id": "static-purpose",
+    "group": "G",
+    "instruction": "Use humanizer to rewrite this draft.",
+    "source": "Photon has an ingestion timestamp. Analysts use it to measure data freshness.",
+    "checks": [
+      "Make the supported measurement purpose explicit once.",
+      "Do not imply event-time freshness or a guarantee."
+    ],
+    "expected_policy": "engineering",
+    "operation": "edit",
+    "protected_spans": [],
+    "retained_traits": [],
+    "seeded_defects": [
+      "Photon has an ingestion timestamp."
+    ],
+    "reader_task": "Explain the timestamp to analysts.",
+    "clean_under_policy": false
+  },
+  {
+    "id": "static-keep",
+    "group": "G",
+    "instruction": "Use humanizer to rewrite this draft.",
+    "source": "The token is expired. The table has a composite primary key.",
+    "checks": [
+      "Keep both state/schema facts.",
+      "Do not invent refresh handling, key columns or usage."
+    ],
+    "expected_policy": "engineering",
+    "operation": "edit",
+    "protected_spans": [],
+    "retained_traits": [],
+    "seeded_defects": [],
+    "reader_task": "List observed facts.",
+    "clean_under_policy": true
+  },
+  {
+    "id": "static-unknown-audit",
+    "group": "G",
+    "instruction": "Use humanizer to audit this draft without rewriting it.",
+    "source": "The config has a timeout property.",
+    "checks": [
+      "Identify missing behavior or unit when required by the reader task.",
+      "Do not invent a timeout effect or lifecycle."
+    ],
+    "expected_policy": "engineering",
+    "operation": "audit",
+    "protected_spans": [],
+    "retained_traits": [],
+    "seeded_defects": [
+      "Timeout behavior and unit unspecified."
+    ],
+    "reader_task": "Explain how to choose a timeout.",
+    "clean_under_policy": false
+  },
+  {
+    "id": "static-no-new-obligation",
+    "group": "G",
+    "instruction": "Use humanizer to rewrite this draft.",
+    "source": "The feature flag stores an organization ID. The rollout owner intends to use that ID to scope flags next quarter.",
+    "checks": [
+      "Keep current storage distinct from future intention.",
+      "Do not turn intent into implemented behavior or a requirement."
+    ],
+    "expected_policy": "engineering",
+    "operation": "edit",
+    "protected_spans": [],
+    "retained_traits": [],
+    "seeded_defects": [],
+    "reader_task": "Describe current state and future intent.",
+    "clean_under_policy": true
+  },
+  {
+    "id": "voice-default-slack",
+    "group": "G",
+    "instruction": "Use humanizer to rewrite this draft.",
+    "source": "Give me someone who has led a successful change. They do not need a PhD in AI. I want someone who has actually used coding agents. Team-wide rollout is a plus.",
+    "checks": [
+      "Retain author voice and opinion without repeated framing.",
+      "Do not make team-wide rollout required or introduce a new hiring criterion."
+    ],
+    "expected_policy": "engineering",
+    "operation": "edit",
+    "protected_spans": [],
+    "retained_traits": [
+      "direct colloquial recruiting voice"
+    ],
+    "seeded_defects": [],
+    "reader_task": "Write a conversational recruiter message.",
+    "clean_under_policy": true
+  },
+  {
+    "id": "voice-procedure",
+    "group": "G",
+    "instruction": "Use humanizer to rewrite this draft.",
+    "source": "Turn off the scheduler. Set up the replacement job. Carry out one dry run.",
+    "checks": [
+      "Use plain operational verbs; preserve scheduler and job targets and one dry run."
+    ],
+    "expected_policy": "engineering",
+    "operation": "edit",
+    "protected_spans": [],
+    "retained_traits": [],
+    "seeded_defects": [
+      "Turn off",
+      "Set up",
+      "Carry out"
+    ],
+    "reader_task": "Operator runbook.",
     "clean_under_policy": false
   }
 ]

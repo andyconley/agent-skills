@@ -136,12 +136,10 @@ Fails if:
 - the rules are applied to the rollback steps only
 - the argument paragraph is flattened into a bare requirement and loses the reason
 
-## Mode and audit cases
+## Unified policy and audit cases
 
 Run the constructed cases in `tests/fixtures/humanizer/cases.json` in fresh Codex and Claude sessions. Supply only each instruction and source to the writing agent. The reviewer uses the checks after receiving the output. Keep source data outside repository prose lint.
 
-Record the input, actual output, loaded skill and policy path, runtime version, and each check's outcome. For personal edits, record why each changed span needed editing. Do not require one exact rewrite. Run independent default-selection cases in fresh sessions so an earlier personal instruction cannot change the result.
+Record the input, actual output, loaded skill and policy path, runtime version, and each check's outcome. Do not require one exact rewrite. Test ordinary narrative and Slack requests without a mode selector; legacy explicit personal-mode requests should honor minimum-edit constraints under the same policy.
 
-The cases cover engineering defaults, minimum personal edits, clean text, explicit equivalent requests, operational and incidental technical content, clean and defective audits, strict personal validation, and contextual portability. The doc-flow case checks the unchanged review-only boundary.
-
-Audit defaults to engineering even for journal entries. Ask for personal mode explicitly when the audit should preserve personal constructions. An omission is located by the affected passage and missing information; do not fabricate a quotation for text that is absent.
+The fixtures cover voice preservation, operational strictness, protected content, clean and defective audits, supported static descriptions, unknown relationships, and compatibility with doc-flow-review. Check that a static state or schema fact is preserved when no other behavior is established. A missing relationship is an information gap, not permission to invent behavior.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Humanizer"
-  short_description: "Audit and edit engineering or personal prose"
+  short_description: "Audit and edit prose with technical clarity and author voice"
   default_prompt: "Use $humanizer to edit this draft. Preserve facts, uncertainty, and protected text."
